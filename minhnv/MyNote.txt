@@ -44,9 +44,33 @@ docker run -it \
     -e SHORTNAME=sonoma \
     my-naked-sonoma
 
+4. Mount and edit EFI boot
 
+A. Mount
+    qemu-img convert -f qcow2 -O raw OpenCore/OpenCore.qcow2 OpenCore/OpenCore.raw
+    sudo mount -o loop,offset=1048576 OpenCore/OpenCore.raw mnt/
 
-4. Or run command
+B. boot-args
+
+    config.plist → NVRAM → Add → 7C436110-AB2A-4BBB-A880-FE41995C9F82
+
+    <key>boot-args</key>
+    <string>-v agdpmod=pikera npci=0x3000 keepsyms=1 debug=0x100 alcid=1 tlbto_us=0 vti=9</string>
+
+C. Disable Resize BAR
+    DeviceProperties
+    → Add
+    → PciRoot(0x0)/Pci(0x1,0x0) (maybe PciRoot(0x1)/Pci(0x1F,0x0) ) 
+    Add: 
+    <key>rebar</key>
+    <data>AAAA</data>
+
+C. time out limit
+    <key>ShowPicker</key>
+    <key>Timeout</key>
+    <integer>5</integer>
+
+5. Run command (refer subfolder)
 
 
 + exec 
